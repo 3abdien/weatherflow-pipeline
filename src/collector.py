@@ -3,9 +3,9 @@ import datetime
 import os
 import sys
 
-from models import get_db
-sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from src.models import get_db, DB_PATH
+sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
 CITIES = [
     {"name": "Cairo",    "country": "Egypt",   "lat": 30.06, "lon": 31.25},
     {"name": "London",   "country": "UK",       "lat": 51.51, "lon": -0.13},
