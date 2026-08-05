@@ -22,11 +22,8 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt
 
-      - name: Initialize database
-        run: python -c "import sys, os; sys.path.insert(0, os.getcwd()); from src.models import init_db; init_db(); print('Database initialized')"
-
-      - name: Test collector imports
-        run: python -c "import sys, os; sys.path.insert(0, os.getcwd()); from src.collector import collect_all, CITIES; print(f'Collector loaded with {len(CITIES)} cities')"
-
-      - name: Test pipeline scheduler imports
-        run: python -c "import sys, os; sys.path.insert(0, os.getcwd()); from src.pipeline import scheduler; print('Scheduler loaded successfully')"
+      - name: Test imports
+        run: |
+          python -c "import sys; sys.path.insert(0, '.'); from src.models import init_db; init_db()"
+          python -c "import sys; sys.path.insert(0, '.'); from src.collector import CITIES; print(len(CITIES))"
+          python -c "import sys; sys.path.insert(0, '.'); from src.pipeline import scheduler"
